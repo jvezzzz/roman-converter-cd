@@ -1,4 +1,16 @@
 /**
+ * Sends a custom event to Google Analytics when GA is available.
+ *
+ * @param {string} eventName - Name of the event to track.
+ * @param {object} parameters - Additional event parameters.
+ */
+function trackEvent(eventName, parameters = {}) {
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, parameters);
+  }
+}
+
+/**
  * Converts an integer between 1 and 3999 to its Roman numeral equivalent.
  *
  * @param {number} num - The integer to convert.
@@ -110,6 +122,10 @@ function handleConversion() {
   resultDiv.textContent = '';
   errorDiv.textContent = '';
 
+  trackEvent('convert_click', {
+    conversion_mode: mode
+  });
+
   try {
     if (mode === 'intToRoman') {
       const num = Number(input);
@@ -120,12 +136,29 @@ function handleConversion() {
 
       const roman = integerToRoman(num);
       resultDiv.textContent = `Roman Numeral: ${roman}`;
+
+      trackEvent('conversion_success', {
+        conversion_mode: mode,
+        input_type: 'integer',
+        output_type: 'roman'
+      });
     } else if (mode === 'romanToInt') {
       const num = romanToInteger(input);
       resultDiv.textContent = `Integer: ${num}`;
+
+      trackEvent('conversion_success', {
+        conversion_mode: mode,
+        input_type: 'roman',
+        output_type: 'integer'
+      });
     }
   } catch (error) {
     errorDiv.textContent = error.message;
+
+    trackEvent('conversion_error', {
+      conversion_mode: mode,
+      error_message: error.message
+    });
   }
 }
 

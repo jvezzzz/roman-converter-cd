@@ -10,7 +10,8 @@ export default [
       sourceType: 'script',
       globals: {
         document: 'readonly',
-        module: 'readonly'
+        module: 'readonly',
+        gtag: 'readonly'
       }
     },
     rules: {
